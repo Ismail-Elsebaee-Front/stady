@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study With Me | Focus Timer</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="app-header">
+            <h1 class="logo"><i class="fas fa-graduation-cap"></i> Study With Me</h1>
+            <button type="button" class="theme-toggle" aria-label="Toggle dark/light mode" data-theme-toggle>
+                <i class="fas fa-moon"></i>
+            </button>
+        </header>
+
+        <main class="main-content">
+            <div class="character-section">
+                <div class="character-container" id="character">
+                    <svg class="study-character" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="100" cy="65" r="25" fill="#4a90e2" class="head"/>
+                        <rect x="75" y="90" width="50" height="60" rx="5" fill="#4a90e2" class="body"/>
+                        <rect x="60" y="95" width="15" height="40" rx="3" fill="#4a90e2" class="arm left-arm"/>
+                        <rect x="125" y="95" width="15" height="40" rx="3" fill="#4a90e2" class="arm right-arm"/>
+                        <rect x="40" y="150" width="25" height="40" rx="5" fill="#4a90e2" class="leg left-leg"/>
+                        <rect x="135" y="150" width="25" height="40" rx="5" fill="#4a90e2" class="leg right-leg"/>
+                        <rect x="50" y="110" width="100" height="40" rx="5" fill="#f5f5f5" stroke="#333" stroke-width="2" class="desk"/>
+                        <rect x="70" y="120" width="60" height="5" rx="2" fill="#8b4513" class="book"/>
+                        <circle cx="85" cy="60" r="3" fill="#fff" class="eye"/>
+                        <circle cx="115" cy="60" r="3" fill="#fff" class="eye"/>
+                        <path d="M90 75 Q100 85 110 75" stroke="#333" stroke-width="2" fill="transparent" class="mouth"/>
+                    </svg>
+                </div>
+                <div class="motivational-quote">
+                    <p id="quoteDisplay">Click start to begin your study session!</p>
+                    <p id="quoteAuthor"></p>
+                </div>
+            </div>
+
+            <div class="timer-section">
+                <div class="timer-container">
+                    <div class="timer-display">
+                        <div class="timer-circle" id="timer">25:00</div>
+                        <div class="timer-label" id="timerStatus">Focus Time</div>
+                    </div>
+                    <div class="timer-controls">
+                        <button class="timer-btn" id="startBtn">
+                            <i class="fas fa-play"></i> Start
+                        </button>
+                        <button class="timer-btn" id="pauseBtn" disabled>
+                            <i class="fas fa-pause"></i> Pause
+                        </button>
+                        <button class="timer-btn" id="resetBtn">
+                            <i class="fas fa-redo"></i> Reset
+                        </button>
+                        <button class="timer-btn" id="settingsBtn">
+                            <i class="fas fa-cog"></i> Settings
+                        </button>
+                    </div>
+                    <div class="time-selection">
+                        <label for="studyTime">Set Study Time (minutes):</label>
+                        <input type="number" id="studyTime" min="1" max="90" value="25">
+                        <button class="timer-btn" id="applyTime">
+                            <i class="fas fa-check"></i> Apply
+                        </button>
+                    </div>
+                </div>
+
+                <div class="todo-section">
+                    <h3><i class="fas fa-tasks"></i> Study To-Do List</h3>
+                    <div class="todo-input">
+                        <input type="text" id="todoInput" placeholder="Add a new task...">
+                        <button id="addTodoBtn"><i class="fas fa-plus"></i> Add</button>
+                    </div>
+                    <ul class="todo-list" id="todoList"></ul>
+                </div>
+            </div>
+        </main>
+
+        <div class="chatbot-section">
+            <button class="chat-toggle" id="chatToggle" style="display:none;">
+                <i class="fas fa-robot"></i> Get AI Advice
+            </button>
+            <div class="chatbot-container" id="chatbotContainer">
+                <header class="chat-header">
+                    <h3><i class="fas fa-robot"></i> Study Assistant</h3>
+                    <button class="close-chat" id="closeChat"><i class="fas fa-times"></i></button>
+                </header>
+                <div class="chat-messages" id="chatMessages">
+                    <div class="message incoming">
+                        <p>Hello! I'm your study assistant. Finished a session? Need motivation or tips? Ask me anything!</p>
+                    </div>
+                </div>
+                <div class="chat-input">
+                    <textarea id="chatInput" placeholder="Type your question..."></textarea>
+                    <button id="sendChatBtn"><i class="fas fa-paper-plane"></i> Send</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="modal-overlay" id="settingsModal">
+            <div class="modal">
+                <div class="modal-header">
+                    <h3>Timer Settings</h3>
+                    <button class="modal-close" id="closeModal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="setting-group">
+                        <label for="focusTime">Focus Duration (minutes):</label>
+                        <input type="number" id="focusTime" min="5" max="90" value="25">
+                    </div>
+                    <div class="setting-group">
+                        <label for="shortBreak">Short Break (minutes):</label>
+                        <input type="number" id="shortBreak" min="1" max="15" value="5">
+                    </div>
+                    <div class="setting-group">
+                        <label for="longBreak">Long Break (minutes):</label>
+                        <input type="number" id="longBreak" min="10" max="30" value="15">
+                    </div>
+                    <div class="setting-group">
+                        <label for="sessionsUntilLong">Sessions until Long Break:</label>
+                        <input type="number" id="sessionsUntilLong" min="1" max="8" value="4">
+                    </div>
+                    <button class="timer-btn full-width" id="saveSettings">Save Settings</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="quotes.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
